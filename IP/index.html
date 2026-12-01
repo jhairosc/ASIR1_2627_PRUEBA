@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz: No es "parte del trabajo" - Hablemos de mobbing</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #dbeafe 100%);
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px;
+      border-radius: 20px;
+      border-top: 6px solid #0284c7;
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      color: #0369a1;
+    }
+
+    .subtitle {
+      color: #475569;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .question-block {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e0f2fe;
+    }
+
+    .question-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+      padding-bottom: 0;
+    }
+
+    .question-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #0c4a6e;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      background-color: #f0f9ff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      font-size: 0.96rem;
+      color: #0c4a6e;
+    }
+
+    .option:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+
+    .option input {
+      accent-color: #0284c7;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .option.correct {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #064e3b;
+      font-weight: 600;
+    }
+
+    .option.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-reset {
+      background: linear-gradient(90deg, #0369a1, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
+      margin-top: 10px;
+      display: none;
+    }
+
+    .btn-reset:hover {
+      opacity: 0.92;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #e0f2fe;
+      border: 1.5px solid #0284c7;
+      color: #075985;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>No es "parte del trabajo": Hablemos de mobbing</h1>
+    <p class="subtitle">Selecciona una respuesta en cada pregunta y pulsa comprobar.</p>
+
+    <form id="quiz-form">
+      <div id="questions-list"></div>
+      <div id="result-box" class="result"></div>
+      <button type="submit" class="btn" id="check-btn">Comprobar respuestas</button>
+      <button type="button" class="btn btn-reset" id="reset-btn">Volver a intentar</button>
+    </form>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. ¿Qué diferencia a un jefe exigente de un caso de mobbing?",
+        options: [
+          "El número de horas extra",
+          "Buscar destruir la autoestima",
+          "Trabajar en una oficina",
+          "Enviar muchos correos"
+        ],
+        answer: 1
+      },
+      {
+        q: "2. ¿Qué tácticas usa Carlos contra Álex en la oficina?",
+        options: [
+          "Ascenso y subida salarial",
+          "Humillación y sabotaje",
+          "Formación y tutoría",
+          "Descanso y flexibilidad"
+        ],
+        answer: 1
+      },
+      {
+        q: "3. ¿Por qué Sofía le sigue la corriente al acosador?",
+        options: [
+          "Por miedo a ser la siguiente",
+          "Porque es la dueña",
+          "Por ganar un premio",
+          "Porque no escucha bien"
+        ],
+        answer: 0
+      },
+      {
+        q: "4. ¿Qué consecuencias sufre Álex por el acoso laboral?",
+        options: [
+          "Más energía y motivación",
+          "Insomnio y dolor de estómago",
+          "Mejor relación en casa",
+          "Aumento de confianza"
+        ],
+        answer: 1
+      },
+      {
+        q: "5. ¿Qué se debe hacer si se detecta o sufre mobbing?",
+        options: [
+          "Callar y aguantar solo",
+          "Borrar todos los mensajes",
+          "Guardar pruebas y pedir ayuda",
+          "Responder con insultos"
+        ],
+        answer: 2
+      }
+    ];
+
+    const list = document.getElementById("questions-list");
+    const form = document.getElementById("quiz-form");
+    const resultBox = document.getElementById("result-box");
+    const checkBtn = document.getElementById("check-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function render() {
+      list.innerHTML = "";
+      resultBox.style.display = "none";
+      checkBtn.style.display = "block";
+      resetBtn.style.display = "none";
+
+      questions.forEach((item, qIdx) => {
+        const block = document.createElement("div");
+        block.className = "question-block";
+
+        const optsHtml = item.options.map((opt, oIdx) => `
+          <label class="option" id="opt-${qIdx}-${oIdx}">
+            <input type="radio" name="q${qIdx}" value="${oIdx}" required />
+            <span>${opt}</span>
+          </label>
+        `).join("");
+
+        block.innerHTML = `
+          <div class="question-title">${item.q}</div>
+          <div class="options">${optsHtml}</div>
+        `;
+        list.appendChild(block);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+
+      questions.forEach((item, qIdx) => {
+        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+        const val = Number(selected.value);
+        const inputs = document.querySelectorAll(`input[name="q${qIdx}"]`);
+
+        inputs.forEach(inp => inp.disabled = true);
+        document.getElementById(`opt-${qIdx}-${item.answer}`).classList.add("correct");
+
+        if (val === item.answer) {
+          score++;
+        } else {
+          document.getElementById(`opt-${qIdx}-${val}`).classList.add("wrong");
+        }
+      });
+
+      resultBox.textContent = `Has acertado ${score} de ${questions.length} preguntas.`;
+      resultBox.style.display = "block";
+      checkBtn.style.display = "none";
+      resetBtn.style.display = "block";
+    });
+
+    resetBtn.addEventListener("click", render);
+
+    render();
+  </script>
+</body>
+</html>
